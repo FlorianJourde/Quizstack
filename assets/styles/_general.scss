@@ -255,42 +255,6 @@ button, input, optgroup, select, textarea {
   outline: none;
 }
 
-body {
-  .fade-in,
-  .fade-in-up {
-    filter: blur(5px);
-    opacity: 0;
-    transition: 1s;
-
-    &.show {
-      opacity: 1;
-      filter: unset;
-
-      &.opacity-75 {
-        opacity: .75;
-      }
-    }
-  }
-
-  .fade-in-up {
-    transform: translateY(var(--spacing-secondary));
-
-    &.show {
-      transform: translateY(0);
-    }
-  }
-}
-
-body > * {
-  transition: opacity .4s, filter .4s;
-}
-
-body > .hide {
-  opacity: 0 !important;
-  filter: blur(5px) !important;
-  will-change: opacity, filter;
-}
-
 p > code {
   font-size: 0.875rem;
   border-radius: var(--radius-tertiary);

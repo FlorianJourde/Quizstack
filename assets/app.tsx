@@ -6,6 +6,7 @@ import Demo from "./components/Demo/Demo";
 import Discussions from "./components/Sections/Discussions";
 import StacksSlider from "./components/Sections/StacksSlider";
 import Share from "./components/Share/Share";
+import 'swiper/css';
 import './styles/app.scss';
 import './scripts/filters'
 import './scripts/switches'
@@ -14,8 +15,6 @@ import './scripts/menu'
 import './scripts/accordion'
 import './scripts/helper/copy-content'
 import './scripts/textarea'
-import './scripts/appear-on-scroll'
-import './scripts/page-transition'
 import './scripts/parallax'
 import {enhanceMarkdown} from "./scripts/enhance-markdown";
 import {sidebarVisibility} from "./scripts/sidebar-visibility";

@@ -4,7 +4,7 @@
 
             {% for article in articles %}
 
-                <li class="fade-in-up">
+                <li>
                     <div class="glass min-h-[500px] p-2 alternate {{ is_granted('ROLE_EDITOR') and not article.status ? 'disable' : '' }} box flex flex-col items-start justify-start relative h-full">
                         <div class="relative flex flex-col justify-end h-full w-full after:content-[''] after:absolute after:inset-0 after:bg-gradient-to-t after:from-black/50 after:to-transparent">
 
@@ -15,7 +15,7 @@
                             </div>
 
                             {% if article.image %}
-                                <img src="{{ asset('uploads/images/articles/' ~ article.image) }}" class="absolute h-52 object-cover w-full h-full rounded-radius-secondary" alt="{{ article.title }}">
+                                <img{% if app.request.attributes.get('_route') != 'blog' %} loading="lazy"{% endif %} src="{{ asset('uploads/images/articles/' ~ article.image) }}" class="absolute h-52 object-cover w-full h-full rounded-radius-secondary" alt="{{ article.title }}">
                             {% endif %}
 
                             <article class="relative z-10 h-unset max-h-fit justify-end p-spacing-secondary flex flex-col gap-4 grow">
