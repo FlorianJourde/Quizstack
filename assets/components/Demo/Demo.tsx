@@ -21,8 +21,7 @@ export function Demo({mode}) {
         {question: demoQuestion5, answers: demoAnswers5}
     ];
     const swiperRef = useRef<SwiperType | null>(null);
-    const [buttonTop, setButtonTop] = useState(120);
-    const [isButtonAnimated, setIsButtonAnimated] = useState(false);
+    const [buttonTop, setButtonTop] = useState<number>();
 
     const updateButtonPosition = (swiper: SwiperType) => {
         const activeSlide = swiper.slides[swiper.activeIndex];
@@ -52,7 +51,7 @@ export function Demo({mode}) {
 
     return (
         <>
-            <div className={`buttons-container z-10 absolute right-0 -mt-[calc(var(--spacing-primary)+2px)] translate-x-1/2 -translate-y-full -mb-0.5 ${isButtonAnimated ? 'transition-all duration-300' : ''}`} style={{top: buttonTop}}>
+            <div className={`buttons-container z-10 absolute top-1/2 right-0 -mt-[calc(var(--spacing-primary)+2px)] translate-x-1/2 -translate-y-full -mb-0.5 transition-all duration-300`} style={{top: buttonTop}}>
                 <button
                     onClick={() => swiperRef.current?.slideNext()}
                     className={`button button-action bg-very-dark-grey-primary hover:bg-very-dark-grey-primary focus:bg-very-dark-grey-primary opacity-100`}
@@ -67,8 +66,7 @@ export function Demo({mode}) {
                     updateButtonPosition(swiper);
                     updateMotionBannerColor(swiper);
                 }}
-                onRealIndexChange={(swiper) => {
-                    setIsButtonAnimated(true);
+                onSlideChange={(swiper) => {
                     updateButtonPosition(swiper);
                     updateMotionBannerColor(swiper);
                 }}
