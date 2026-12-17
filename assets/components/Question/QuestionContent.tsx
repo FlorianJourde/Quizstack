@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React from 'react';
 import {MarkdownRenderer} from "../Markdown/MarkdownRenderer";
 import QuestionImage from "./QuestionImage";
 import Explanation from "./Explanation";
@@ -14,11 +14,6 @@ function QuestionContent(
         mode: string;
         onNext?: () => void;
     }) {
-
-    useEffect(() => {
-        const event = new CustomEvent('reactComponentUpdated');
-        window.dispatchEvent(event);
-    }, [question]);
 
     return (
         <div className="glass box">
@@ -61,7 +56,7 @@ function QuestionContent(
             {mode === 'game' && (
                 <div className={'buttons-container absolute right-0 bottom-spacing-primary translate-x-1/2 -mr-0.5'}>
                     {question.correctChoices &&
-                        <button className={`button button-action bg-dark-grey-primary opacity-100 fade-in-up`} onClick={onNext}>
+                        <button className={`button button-action bg-dark-grey-primary opacity-100`} onClick={onNext}>
                             <span className="material-icons text-[14px] sm:text-[24px]">arrow_forward</span>
                         </button>
                     }
